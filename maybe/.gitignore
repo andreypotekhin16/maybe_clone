@@ -1,0 +1,16 @@
+# START OF FILE: .gitignore
+
+# Environments
+.env
+venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+media/     
+
+# Python
+*.pyc
+__pycache__/

@@ -1,0 +1,48 @@
+<section id="carousel-section" class="section-carousel">
+    <div class="container">
+        {% if section.show_title %}
+            <h2>{{ section.title|default:"Запись на игры" }}</h2>
+        {% endif %}
+        
+        <div class="carousel-wrapper">
+            <div class="swiper-button-prev"></div>
+            
+            <div class="swiper simple-carousel">
+                <div class="swiper-wrapper">
+                    {% for slide in carousel_slides %}
+                    <div class="swiper-slide">
+                        <a href="{{ slide.vk_link|default:'#' }}" 
+                           class="circular-slide" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           style="background-image: url('{{ slide.image.url }}');">
+                           
+                           <div class="always-visible-content">
+                               <h3>{{ slide.name }}</h3>
+                               {% if slide.date_text %}
+                                   <p>{{ slide.date_text }}</p>
+                               {% endif %}
+                           </div>
+
+                           <div class="hover-overlay">
+                               {% if slide.hover_description %}
+                                   <p>{{ slide.hover_description }}</p>
+                               {% endif %}
+                           </div>
+                        </a>
+                    </div>
+                    {% empty %}
+                    <div class="swiper-slide">
+                        <p style="padding: 2rem; text-align: center; width: 100%;">Слайды не добавлены.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="swiper-button-next"></div>
+
+            
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
